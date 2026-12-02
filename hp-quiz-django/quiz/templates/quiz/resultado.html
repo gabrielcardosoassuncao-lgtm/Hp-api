@@ -1,0 +1,17 @@
+{% extends "quiz/base.html" %}
+{% block conteudo %}
+<div class="quiz">
+  {% if feedback %}
+    {% if feedback.acertou %}
+      <div class="certo">✅ Acertou a última!</div>
+    {% else %}
+      <div class="erro">❌ Na última era <strong>{{ feedback.correta }}</strong>.</div>
+    {% endif %}
+  {% endif %}
+  <h1>Fim de jogo!</h1>
+  <p style="font-size:2rem;margin:8px 0"><strong>{{ pontos }} / {{ total }}</strong></p>
+  <p>{{ mensagem }}</p>
+  <a class="btn" href="{% url 'iniciar' %}">Jogar de novo</a>
+  <a class="btn sec" href="{% url 'home' %}">Início</a>
+</div>
+{% endblock %}

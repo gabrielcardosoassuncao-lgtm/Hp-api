@@ -1,0 +1,30 @@
+{% extends "quiz/base.html" %}
+{% block conteudo %}
+<div class="quiz">
+  {% if erro %}
+    <div class="erro">{{ erro }}</div>
+    <a class="btn" href="{% url 'jogar' %}">Tentar de novo</a>
+  {% else %}
+    {% if feedback %}
+      {% if feedback.acertou %}
+        <div class="certo">✅ Acertou!</div>
+      {% else %}
+        <div class="erro">❌ Errou! Era <strong>{{ feedback.correta }}</strong>.</div>
+      {% endif %}
+    {% endif %}
+
+    <p>Pergunta {{ rodada }} de {{ total }} &middot; Pontos: {{ pontos }}</p>
+    <h1>Quem é este personagem?</h1>
+    <img src="{{ pergunta.imagem }}" alt="Personagem misterioso" referrerpolicy="no-referrer">
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="opcoes">
+        {% for o in pergunta.opcoes %}
+          <button type="submit" name="opcao" value="{{ o }}">{{ o }}</button>
+        {% endfor %}
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

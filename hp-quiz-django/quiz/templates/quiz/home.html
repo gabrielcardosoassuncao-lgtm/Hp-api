@@ -1,0 +1,9 @@
+{% extends "quiz/base.html" %}
+{% block conteudo %}
+<div class="hero">
+  <h1>⚡ Quiz Harry Potter</h1>
+  <p>Você consegue reconhecer os personagens de Harry Potter só pela foto?</p>
+  <p>{{ total }} rodadas, 4 opções por pergunta.</p>
+  <a class="btn" href="{% url 'iniciar' %}">Começar</a>
+</div>
+{% endblock %}

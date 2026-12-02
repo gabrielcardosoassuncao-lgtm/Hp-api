@@ -1,0 +1,11 @@
+{% extends "quiz/base.html" %}
+{% block titulo %}Sobre o projeto{% endblock %}
+{% block conteudo %}
+<h1>Sobre o projeto</h1>
+<dl class="resp">
+  {% for pergunta, resposta in respostas.items %}
+    <dt>{{ pergunta }}</dt>
+    <dd>{{ resposta }}</dd>
+  {% endfor %}
+</dl>
+{% endblock %}
